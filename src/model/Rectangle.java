@@ -2,6 +2,8 @@ package model;
 
 import java.util.Scanner;
 
+import main.Calculate;
+
 import main.Validator;
 
 public class Rectangle {
@@ -29,11 +31,52 @@ public class Rectangle {
 		double b = Validator.validParam(input);
 		System.out.println("\n--------------------------------------------\n" + "Параметры прямоугольника: a = " + a + ", b = " + b + "\n--------------------------------------------\n");	
 
-		while(true) {
-	    	menu();
-	    	int choice = input.nextInt();
-	    	input.nextLine();
+		while (true) {
+		    menu();
 
-	    }
+		    int choice = input.nextInt();
+		    input.nextLine();
+
+		    switch (choice) {
+		        case 1 -> {
+		            Calculate.perimetr(a, b);
+		        }
+		        case 2 -> {
+		            Calculate.area(a, b);
+		        }
+		        case 3 -> {
+		            Calculate.diagonal(a, b);
+		        }
+		        case 4 -> {
+		            Calculate.outCircleLenght(a, b);
+		        }
+		        case 5 -> {
+		            Calculate.inCircleRadius(a, b);
+		        }
+		        case 6 -> {
+		            System.out.println("Введите длину прямоугольника:");
+		            a = Validator.validParam(input);
+		            System.out.println("Введите ширину прямоугольника:");
+		            b = Validator.validParam(input);
+		            System.out.println("\n----------------------------------------\n"
+		                    + "Параметры прямоугольника: a = " + a + ", b = " + b
+		                    + "\n----------------------------------------");
+		        }
+		        case 7 -> {
+		            System.out.println("Выход из программы...");
+		            return;
+		        }
+		        default -> {
+		            System.out.println("Неверный пункт меню.");
+		        }
+		    }
+
+		    stop(input);
+		}
+	}
+	
+	private static void stop (Scanner input) {
+		System.out.println("Нажмите Enter, чтобы продолжить...");
+		input.nextLine();
 	}
 }
