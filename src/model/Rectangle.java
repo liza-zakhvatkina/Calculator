@@ -16,14 +16,15 @@ public class Rectangle {
 		System.out.println("4) Длина описанной окружности C = π * d");
 		System.out.println("5) Радиус вписанной окружности (только квадрат)");
 		System.out.println("6) Ввести новые параметры");
-		System.out.println("7) Выход");
+		System.out.println("7) Назад в меню выбора фигуры");
+		System.out.println("8) Выход");
 		System.out.println();
 		System.out.print("Ваш выбор: ");
 	}
 	
 	public static void calc(Scanner input) {
 		System.out.println("---------------(=^･ω･^=)---------------");
-		System.out.println("              Calculator");
+		System.out.println("              Rectangle");
 		System.out.println("(=^.^=)-------------------------(=^.^=)\n");
 		System.out.println("Введите длину прямоугольника:");
 		double a = Validator.validParam(input);
@@ -34,12 +35,11 @@ public class Rectangle {
 		while (true) {
 		    menu();
 
-		    int choice = input.nextInt();
-		    input.nextLine();
+		    int choice = Validator.validInt(input);
 
 		    switch (choice) {
 		        case 1 -> {
-		            Calculate.perimetr(a, b);
+		            Calculate.perimeter(a, b);
 		        }
 		        case 2 -> {
 		            Calculate.area(a, b);
@@ -48,7 +48,7 @@ public class Rectangle {
 		            Calculate.diagonal(a, b);
 		        }
 		        case 4 -> {
-		            Calculate.outCircleLenght(a, b);
+		            Calculate.outCircleLengh(a, b);
 		        }
 		        case 5 -> {
 		            Calculate.inCircleRadius(a, b);
@@ -63,11 +63,16 @@ public class Rectangle {
 		                    + "\n----------------------------------------");
 		        }
 		        case 7 -> {
-		            System.out.println("Выход из программы...");
+		            System.out.println("Возврат в меню выбора фигуры...");
 		            return;
 		        }
+		        case 8 -> {
+		        	System.out.println("Выход из программы...");
+		            System.exit(0);
+		        }
 		        default -> {
-		            System.out.println("Неверный пункт меню.");
+		            System.out.println("Ошибка: неизвестный пункт меню (" + choice + ").\n"
+		                    + "Повторите ввод.");
 		        }
 		    }
 

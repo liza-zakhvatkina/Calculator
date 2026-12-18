@@ -3,6 +3,7 @@ package main;
 import java.util.Scanner;
 
 public class Validator {
+	
 	public static double validParam(Scanner input) {
 		while (true) {
 			String inputText = input.nextLine().strip().replace(",", ".");
@@ -21,5 +22,24 @@ public class Validator {
 		}
 
     }
-
+	
+	public static int validInt(Scanner input) {
+        return validInt(input, 1, 8);
+	}
+	
+	public static int validInt(Scanner input, int min, int max) {
+	    while (true) {
+	        String inputText = input.nextLine().trim();
+	        try {
+	        	 int value = Integer.parseInt(inputText);
+	             if (value >= min && value <= max) {
+	                 return value;
+	             }
+	        } catch (NumberFormatException e) {
+	        
+	        }
+	        System.out.print("Ошибка: неизвестный пункт меню (\"" + inputText + "\")."
+	                + "Повторите ввод: ");
+	    }
+	}
 }
