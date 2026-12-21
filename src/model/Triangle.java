@@ -1,6 +1,7 @@
 package model;
 
 import java.util.Scanner;
+import main.History;
 import main.Validator;
 import main.TriangleCalculate;
 
@@ -38,6 +39,10 @@ public class Triangle {
         }
     }
 
+    private static String histParams(double a, double b, double c) {
+        return History.formatParam(a) + "×" + History.formatParam(b) + "×" + History.formatParam(c);
+    }
+
     public static void calc(Scanner input) {
         System.out.println("--------------(=^･ω･^=)=-------------");
         System.out.println("              Triangle");
@@ -56,21 +61,26 @@ public class Triangle {
             int choice = Validator.validInt(input);
 
             switch (choice) {
-            	case 1 -> {
-            		TriangleCalculate.perimeter(a, b, c);
-            	}
-            	case 2 -> {
-            		TriangleCalculate.area(a, b, c);
-            	}
-            	case 3 -> {
-            		TriangleCalculate.type(a, b, c);
-            	}
-            	case 4 -> {
-            		TriangleCalculate.circumscribedRadius(a, b, c);
-            	}
-            	case 5 -> {
-            		TriangleCalculate.inscribedRadius(a, b, c);
-            	}
+                case 1 -> {
+                    double p = TriangleCalculate.perimeter(a, b, c);
+                    History.add("Треугольник (" + histParams(a, b, c) + "): Периметр = " + String.format("%.2f", p));
+                }
+                case 2 -> {
+                    double s = TriangleCalculate.area(a, b, c);
+                    History.add("Треугольник (" + histParams(a, b, c) + "): Площадь = " + String.format("%.2f", s));
+                }
+                case 3 -> {
+                    String t = TriangleCalculate.type(a, b, c);
+                    History.add("Треугольник (" + histParams(a, b, c) + "): Тип = " + t);
+                }
+                case 4 -> {
+                    double r = TriangleCalculate.circumscribedRadius(a, b, c);
+                    History.add("Треугольник (" + histParams(a, b, c) + "): Радиус описанной окружности = " + String.format("%.2f", r));
+                }
+                case 5 -> {
+                    double r = TriangleCalculate.inscribedRadius(a, b, c);
+                    History.add("Треугольник (" + histParams(a, b, c) + "): Радиус вписанной окружности = " + String.format("%.2f", r));
+                }
                 case 6 -> {
                     sides = readSides(input);
                     a = sides[0];
@@ -85,7 +95,7 @@ public class Triangle {
                     return;
                 }
                 case 8 -> {
-                	System.out.println("Выход из программы...");
+                    System.out.println("Выход из программы...");
                     System.exit(0);
                 }
             }
