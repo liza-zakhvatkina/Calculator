@@ -36,7 +36,7 @@ public class Validator {
 	                 return value;
 	             }
 	        } catch (NumberFormatException e) {
-	        
+
 	        }
 	        System.out.print("Ошибка: неизвестный пункт меню (\"" + inputText + "\")."
 	                + "Повторите ввод: ");
